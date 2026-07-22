@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: eerly-hr-config
+  namespace: default
+data:
+  REDIS_HOST: "redis"
+  REDIS_PORT: "6379"
+  DATABASE_URL: "postgresql://eerly_user:eerly_password@postgres:5432/eerly_hr"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: eerly-hr-secret
+  namespace: default
+type: Opaque
+stringData:
+  JWT_SECRET: "k8s-super-secure-production-jwt-token-key-change-me"

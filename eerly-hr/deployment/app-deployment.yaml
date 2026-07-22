@@ -1,0 +1,104 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: eerly-hr-api
+  namespace: default
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: eerly-hr-api
+  template:
+    metadata:
+      labels:
+        app: eerly-hr-api
+    spec:
+      containers:
+      - name: api
+        image: eerly-hr-app:latest
+        imagePullPolicy: IfNotPresent
+        command: ["uvicorn", "app.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+        ports:
+        - containerPort: 8000
+        envFrom:
+        - configMapRef:
+            name: eerly-hr-config
+        env:
+        - name: JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: eerly-hr-secret
+              key: JWT_SECRET
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: eerly-hr-api
+  namespace: default
+spec:
+  ports:
+  - port: 80
+    targetPort: 8000
+  selector:
+    app: eerly-hr-api
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: eerly-hr-worker
+  namespace: default
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: eerly-hr-worker
+  template:
+    metadata:
+      labels:
+        app: eerly-hr-worker
+    spec:
+      containers:
+      - name: worker
+        image: eerly-hr-app:latest
+        imagePullPolicy: IfNotPresent
+        command: ["celery", "-A", "app.integrations.celery_app", "worker", "--loglevel=info"]
+        envFrom:
+        - configMapRef:
+            name: eerly-hr-config
+        env:
+        - name: JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: eerly-hr-secret
+              key: JWT_SECRET
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: eerly-hr-beat
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: eerly-hr-beat
+  template:
+    metadata:
+      labels:
+        app: eerly-hr-beat
+    spec:
+      containers:
+      - name: beat
+        image: eerly-hr-app:latest
+        imagePullPolicy: IfNotPresent
+        command: ["celery", "-A", "app.integrations.celery_app", "beat", "--loglevel=info"]
+        envFrom:
+        - configMapRef:
+            name: eerly-hr-config
+        env:
+        - name: JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: eerly-hr-secret
+              key: JWT_SECRET

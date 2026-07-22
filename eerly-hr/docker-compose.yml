@@ -1,0 +1,75 @@
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: eerly-hr-db
+    environment:
+      POSTGRES_DB: eerly_hr
+      POSTGRES_USER: eerly_user
+      POSTGRES_PASSWORD: eerly_password
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eerly_user -d eerly_hr"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: eerly-hr-cache
+    ports:
+      - "6381:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: eerly-hr-qdrant
+    ports:
+      - "6334:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/localhost/6333' 2>/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: eerly-hr-api
+    command: uvicorn app.api.main:app --host 0.0.0.0 --port 8060 --reload
+    ports:
+      - "8060:8060"
+    environment:
+      - DATABASE_URL=postgresql://eerly_user:eerly_password@postgres:5432/eerly_hr
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - QDRANT_URL=http://qdrant:6333
+      - JWT_SECRET=supersecretjwtkeyforlocaldevelopment123!
+    volumes:
+      - ./app:/app/app
+      - ./database:/app/database
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+  redis_data:
+  qdrant_data:

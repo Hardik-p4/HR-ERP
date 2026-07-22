@@ -1,0 +1,1784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- OpenAPI Schema Version: v1.0.0 generated against 2026-07-21 codebase -->
+<title>Eerly HR — API Console</title>
+<style>
+  :root {
+    --bg: #0f1419;
+    --panel: #161d26;
+    --panel-2: #1c2531;
+    --border: #26313f;
+    --text: #dfe6ee;
+    --text-dim: #7c8ba1;
+    --accent: #4fd1a5;
+    --accent-dim: #2c6b53;
+    --danger: #e5674a;
+    --danger-dim: #4a2c22;
+    --warn: #e0b34d;
+    --mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+    border-bottom: 1px solid var(--border);
+    background: var(--panel);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-mark {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-dim);
+  }
+
+  .brand-name {
+    font-weight: 600;
+    letter-spacing: 0.2px;
+  }
+
+  .brand-sub {
+    color: var(--text-dim);
+    font-size: 12px;
+    font-family: var(--mono);
+  }
+
+  .status-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+  }
+
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--text-dim);
+  }
+  .dot.ok { background: var(--accent); box-shadow: 0 0 6px var(--accent); }
+  .dot.bad { background: var(--danger); box-shadow: 0 0 6px var(--danger); }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 0;
+    min-height: calc(100vh - 53px);
+  }
+
+  .sidebar {
+    padding: 18px 16px;
+    background: var(--panel);
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    max-height: calc(100vh - 53px);
+  }
+
+  .field-group {
+    margin-bottom: 12px;
+  }
+
+  .field-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-dim);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  input, select, textarea {
+    width: 100%;
+    padding: 8px 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--accent);
+  }
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: background 0.15s, filter 0.15s;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #04140f;
+    width: 100%;
+  }
+  .btn-primary:hover { filter: brightness(1.08); }
+
+  .btn-ghost {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  .btn-danger-outline {
+    background: transparent;
+    border: 1px solid var(--danger-dim);
+    color: var(--danger);
+  }
+
+  .token-box {
+    margin-top: 10px;
+    padding: 8px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-dim);
+    word-break: break-all;
+    max-height: 60px;
+    overflow-y: auto;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 16px 0;
+  }
+
+  .nav-group {
+    margin-bottom: 14px;
+  }
+
+  .nav-group-title {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-dim);
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+
+  .nav-item {
+    padding: 6px 10px;
+    font-size: 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    color: var(--text-dim);
+    transition: background 0.15s, color 0.15s;
+    user-select: none;
+    margin-bottom: 2px;
+  }
+  .nav-item:hover {
+    background: var(--panel-2);
+    color: var(--text);
+  }
+  .nav-item.active {
+    background: var(--accent-dim);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .main {
+    padding: 24px 28px;
+    overflow-y: auto;
+    max-height: calc(100vh - 53px);
+  }
+
+  .panel {
+    display: none;
+  }
+  .panel.active { display: block; }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+  }
+
+  .card-title {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 10px;
+  }
+
+  .row-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .result {
+    margin-top: 12px;
+    background: #0a0e13;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    white-space: pre-wrap;
+    word-break: break-all;
+    max-height: 260px;
+    overflow-y: auto;
+    color: #9db4c9;
+  }
+
+  .result.empty::before {
+    content: 'No response yet — run a request above.';
+    color: #4a5568;
+  }
+
+  .code-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+  .code-2xx { background: var(--accent-dim); color: var(--accent); }
+  .code-4xx { background: var(--danger-dim); color: var(--danger); }
+  .code-pending { background: #2c2a1a; color: var(--warn); }
+
+  .isolation-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: #1a2419;
+    border: 1px solid #2d4a2a;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    font-size: 12.5px;
+    color: #a8d4a0;
+  }
+
+  .isolation-banner b { color: #d1f0c8; }
+
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <div class="brand-mark"></div>
+    <div>
+      <div class="brand-name">Eerly HR</div>
+      <div class="brand-sub">local api console</div>
+    </div>
+  </div>
+  <div class="status-pill">
+    <span class="dot" id="connDot"></span>
+    <span id="connLabel">not connected</span>
+  </div>
+</div>
+
+<div class="layout">
+
+  <div class="sidebar">
+    <div class="field-group">
+      <label class="field-label">API base URL</label>
+      <input id="baseUrl" value="http://127.0.0.1:8060/api/v1" />
+    </div>
+
+    <button class="btn-ghost" style="width:100%;margin-bottom:14px" onclick="checkHealth()">Check health</button>
+
+    <div class="divider"></div>
+
+    <div class="field-group">
+      <label class="field-label">Email</label>
+      <input id="loginEmail" placeholder="orga-admin@test.local" />
+    </div>
+    <div class="field-group">
+      <label class="field-label">Password</label>
+      <input id="loginPassword" type="password" placeholder="••••••••" />
+    </div>
+    <button class="btn-primary" onclick="login()">Log in</button>
+
+    <div style="margin-top: 10px; font-size: 11px; color: var(--text-dim);">
+      <b>Quick Select seeded users:</b>
+      <div style="display:flex; flex-wrap:wrap; gap:4px; margin-top:5px;">
+        <span class="code-tag btn-ghost" style="cursor:pointer; padding: 2px 6px;" onclick="prefillLogin('rajesh.kumar@acme.com', 'password123')">Admin (Acme)</span>
+        <span class="code-tag btn-ghost" style="cursor:pointer; padding: 2px 6px;" onclick="prefillLogin('sneha.reddy@acme.com', 'password123')">Ethics/H&S Officer</span>
+        <span class="code-tag btn-ghost" style="cursor:pointer; padding: 2px 6px;" onclick="prefillLogin('rahul.mehta@acme.com', 'password123')">Employee (Acme)</span>
+        <span class="code-tag btn-ghost" style="cursor:pointer; padding: 2px 6px;" onclick="prefillLogin('sanjay.patel@globex.com', 'password123')">Admin (Globex)</span>
+      </div>
+    </div>
+
+    <div class="token-box" id="tokenBox">no active session</div>
+    <button class="btn-danger-outline" style="width:100%;margin-top:10px" onclick="logout()">Clear session</button>
+
+    <div class="divider"></div>
+
+    <div class="field-label">Navigation</div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title">Core HR & Identity</div>
+      <div class="nav-item active" data-tab="employees" onclick="switchTab('employees')">Employees</div>
+      <div class="nav-item" data-tab="departments" onclick="switchTab('departments')">Departments & Designations</div>
+      <div class="nav-item" data-tab="locations-shifts" onclick="switchTab('locations-shifts')">Locations, Shifts & Holidays</div>
+      <div class="nav-item" data-tab="leaves" onclick="switchTab('leaves')">Leaves</div>
+      <div class="nav-item" data-tab="loa" onclick="switchTab('loa')">Leave of Absence (LOA)</div>
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title">Operations, Travel & Assets</div>
+      <div class="nav-item" data-tab="ops-assets" onclick="switchTab('ops-assets')">Attendance, Assets & Perks</div>
+      <div class="nav-item" data-tab="travel-expenses" onclick="switchTab('travel-expenses')">Travel & Expense Claims</div>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Payroll & Compliance</div>
+      <div class="nav-item" data-tab="payroll" onclick="switchTab('payroll')">Payroll Runs & Slabs</div>
+      <div class="nav-item" data-tab="compliance-pack" onclick="switchTab('compliance-pack')">Compliance Pack & Registers</div>
+      <div class="nav-item" data-tab="compliance-calendar" onclick="switchTab('compliance-calendar')">Compliance Calendar</div>
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title">Talent Lifecycle & Performance</div>
+      <div class="nav-item" data-tab="recruiting" onclick="switchTab('recruiting')">Recruiting, Pipeline & Offers</div>
+      <div class="nav-item" data-tab="onboarding-offboarding" onclick="switchTab('onboarding-offboarding')">Onboarding, Offboarding & Exit</div>
+      <div class="nav-item" data-tab="performance" onclick="switchTab('performance')">Goals, Reviews & PIPs</div>
+      <div class="nav-item" data-tab="talent-compliance" onclick="switchTab('talent-compliance')">Skills, CLRA, DPDP & BGV</div>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Risk & Security</div>
+      <div class="nav-item" data-tab="documents" onclick="switchTab('documents')">Documents Vault & Expiries</div>
+      <div class="nav-item" data-tab="risk-compliance" onclick="switchTab('risk-compliance')">Restricted Data (H&S/ER/POSH)</div>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Scale & Administration</div>
+      <div class="nav-item" data-tab="scale-features" onclick="switchTab('scale-features')">Transfers, Advances & Loans</div>
+      <div class="nav-item" data-tab="register-org" onclick="switchTab('register-org')">Register Organization</div>
+      <div class="nav-item" data-tab="manage-users" onclick="switchTab('manage-users')">Manage Users & Roles</div>
+      <div class="nav-item" data-tab="admin-config" onclick="switchTab('admin-config')">Custom Fields & Approval Chains</div>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Intelligence & System</div>
+      <div class="nav-item" data-tab="aegra-ai" onclick="switchTab('aegra-ai')">🤖 Aegra AI Assistant</div>
+      <div class="nav-item" data-tab="analytics" onclick="switchTab('analytics')">Analytics, DEI & Engagement</div>
+      <div class="nav-item" data-tab="raw" onclick="switchTab('raw')">Raw Request</div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="isolation-banner" style="padding:10px 12px;font-size:11.5px;margin-bottom:0">
+      Log in as two different org admins in two tabs to manually confirm
+      tenant isolation — <b>Org A's token should never return Org B's records.</b>
+    </div>
+  </div>
+
+  <div class="main">
+
+    <!-- EMPLOYEES -->
+    <div class="panel active" id="panel-employees">
+      <div class="card">
+        <div class="card-title"><span>Create employee</span><span class="eyebrow">POST /employees</span></div>
+        <div class="grid-3">
+          <input id="emp_email" placeholder="email" />
+          <input id="emp_first" placeholder="first name" />
+          <input id="emp_last" placeholder="last name" />
+        </div>
+        <div class="row-actions">
+          <button class="btn-primary" style="width:auto" onclick="createEmployee()">Create</button>
+        </div>
+        <div class="result empty" id="res_emp_create"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>List / fetch employees</span><span class="eyebrow">GET /employees</span></div>
+        <div class="grid-2">
+          <input id="emp_list_btn_placeholder" placeholder="(leave blank to list all)" disabled style="opacity:.4" />
+          <input id="emp_get_id" placeholder="employee id (for single fetch)" />
+        </div>
+        <div class="row-actions">
+          <button class="btn-ghost" onclick="listEmployees()">List all (my org)</button>
+          <button class="btn-ghost" onclick="getEmployee()">Fetch by ID</button>
+        </div>
+        <div class="result empty" id="res_emp_list"></div>
+      </div>
+    </div>
+
+    <!-- DEPARTMENTS & DESIGNATIONS -->
+    <div class="panel" id="panel-departments">
+      <div class="card">
+        <div class="card-title"><span>Create department</span><span class="eyebrow">POST /departments</span></div>
+        <div class="grid-2">
+          <input id="dept_name" placeholder="department name" />
+          <button class="btn-primary" style="width:auto" onclick="createDepartment()">Create</button>
+        </div>
+        <div class="result empty" id="res_dept_create"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>List / fetch departments</span><span class="eyebrow">GET /departments</span></div>
+        <div class="grid-2">
+          <input id="dept_get_id" placeholder="department id (for single fetch)" />
+        </div>
+        <div class="row-actions">
+          <button class="btn-ghost" onclick="listDepartments()">List all (my org)</button>
+          <button class="btn-ghost" onclick="getDepartment()">Fetch by ID</button>
+        </div>
+        <div class="result empty" id="res_dept_list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Designations Directory</span><span class="eyebrow">GET/POST /designations</span></div>
+        <div class="grid-2">
+          <input id="desig_title" placeholder="designation title (e.g. Senior Developer)" />
+          <button class="btn-primary" style="width:auto" onclick="createDesignation()">Create Designation</button>
+        </div>
+        <div class="row-actions" style="margin-top:10px">
+          <button class="btn-ghost" onclick="listDesignations()">List Designations</button>
+        </div>
+        <div class="result empty" id="res_desig"></div>
+      </div>
+    </div>
+
+    <!-- LOCATIONS, SHIFTS & HOLIDAYS -->
+    <div class="panel" id="panel-locations-shifts">
+      <div class="card">
+        <div class="card-title"><span>Office Locations</span><span class="eyebrow">GET/POST /locations</span></div>
+        <div class="grid-2">
+          <input id="loc_name" placeholder="location name (e.g. HQ Mumbai)" />
+          <input id="loc_country" placeholder="country (e.g. India)" />
+        </div>
+        <div class="row-actions">
+          <button class="btn-primary" style="width:auto" onclick="createLocation()">Create Location</button>
+          <button class="btn-ghost" onclick="listLocations()">List Locations</button>
+        </div>
+        <div class="result empty" id="res_locations"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Work Shifts</span><span class="eyebrow">GET/POST /shifts</span></div>
+        <div class="grid-3">
+          <input id="shift_name" placeholder="shift name (e.g. General Shift)" />
+          <input id="shift_start" placeholder="start time (e.g. 09:00:00)" />
+          <input id="shift_end" placeholder="end time (e.g. 18:00:00)" />
+        </div>
+        <div class="row-actions">
+          <button class="btn-primary" style="width:auto" onclick="createShift()">Create Shift</button>
+          <button class="btn-ghost" onclick="listShifts()">List Shifts</button>
+        </div>
+        <div class="result empty" id="res_shifts"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Holiday Calendar</span><span class="eyebrow">GET/POST /holidays</span></div>
+        <div class="grid-2">
+          <input id="holiday_name" placeholder="holiday name" />
+          <input id="holiday_date" type="date" />
+        </div>
+        <div class="row-actions">
+          <button class="btn-primary" style="width:auto" onclick="createHoliday()">Create Holiday</button>
+          <button class="btn-ghost" onclick="listHolidays()">List Holidays</button>
+        </div>
+        <div class="result empty" id="res_holidays"></div>
+      </div>
+    </div>
+
+    <!-- LEAVES -->
+    <div class="panel" id="panel-leaves">
+      <div class="card">
+        <div class="card-title"><span>Create leave</span><span class="eyebrow">POST /leaves</span></div>
+        <div class="grid-3">
+          <input id="leave_emp_id" placeholder="employee id" />
+          <input id="leave_type" placeholder="leave type (e.g. Sick)" />
+          <input id="leave_start" type="date" />
+        </div>
+        <div class="grid-2" style="margin-top:10px">
+          <input id="leave_end" type="date" />
+          <button class="btn-primary" style="width:auto" onclick="createLeave()">Create</button>
+        </div>
+        <div class="result empty" id="res_leave_create"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>List / fetch leaves</span><span class="eyebrow">GET /leaves</span></div>
+        <div class="grid-2">
+          <input id="leave_get_id" placeholder="leave id (for single fetch)" />
+        </div>
+        <div class="row-actions">
+          <button class="btn-ghost" onclick="listLeaves()">List all (my org)</button>
+          <button class="btn-ghost" onclick="getLeave()">Fetch by ID</button>
+        </div>
+        <div class="result empty" id="res_leave_list"></div>
+      </div>
+    </div>
+
+    <!-- LEAVE OF ABSENCE (LOA) -->
+    <div class="panel" id="panel-loa">
+      <div class="card">
+        <div class="card-title"><span>Create LOA Case</span><span class="eyebrow">POST /loa/cases</span></div>
+        <div class="grid-4">
+          <input id="loa_emp_id" placeholder="employee id (UUID)" />
+          <input id="loa_type" placeholder="type (e.g. Extended Medical)" />
+          <input id="loa_start" type="date" />
+          <input id="loa_end" type="date" />
+        </div>
+        <div class="row-actions">
+          <button class="btn-primary" style="width:auto" onclick="createLoaCase()">Create LOA Case</button>
+        </div>
+        <div class="result empty" id="res_loa_create"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>List / Fetch LOA Cases</span><span class="eyebrow">GET /loa/cases</span></div>
+        <div class="grid-2">
+          <input id="loa_case_id" placeholder="LOA case id (optional for single fetch)" />
+        </div>
+        <div class="row-actions">
+          <button class="btn-ghost" onclick="listLoaCases()">List LOA Cases</button>
+          <button class="btn-ghost" onclick="getLoaCase()">Fetch Case by ID</button>
+        </div>
+        <div class="result empty" id="res_loa_list"></div>
+      </div>
+    </div>
+
+    <!-- OPERATIONS, ATTENDANCE & ASSETS -->
+    <div class="panel" id="panel-ops-assets">
+      <div class="card">
+        <div class="card-title"><span>Attendance Records & Anomalies</span><span class="eyebrow">GET/POST /attendance</span></div>
+        <div class="grid-3">
+          <input id="att_emp_id" placeholder="employee id" />
+          <input id="att_date" type="date" />
+          <input id="att_clock_in" placeholder="clock in (e.g. 09:00:00)" />
+        </div>
+        <div class="row-actions">
+          <button class="btn-primary" style="width:auto" onclick="markAttendance()">Mark Attendance</button>
+          <button class="btn-ghost" onclick="listAttendance()">List Attendance</button>
+          <button class="btn-ghost" onclick="listAttendanceAnomalies()">List Anomalies</button>
+        </div>
+        <div class="result empty" id="res_attendance"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Device Asset Inventory</span><span class="eyebrow">GET/POST /assets</span></div>
+        <div class="grid-3">
+          <input id="asset_name" placeholder="asset name (e.g. MacBook Pro M3)" />
+          <input id="asset_tag" placeholder="asset tag (e.g. AST-1002)" />
+          <input id="asset_category" placeholder="category (e.g. Laptop)" />
+        </div>
+        <div class="row-actions">
+          <button class="btn-primary" style="width:auto" onclick="createAsset()">Register Asset</button>
+          <button class="btn-ghost" onclick="listAssets()">List Assets</button>
+          <button class="btn-ghost" onclick="listAssetAllocations()">List Allocations</button>
+        </div>
+        <div class="result empty" id="res_assets"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Employee Perks & Benefits</span><span class="eyebrow">GET /perks & /benefits</span></div>
+        <div class="row-actions">
+          <button class="btn-ghost" onclick="listPerks()">List Perks</button>
+          <button class="btn-ghost" onclick="listBenefits()">List Benefits</button>
+        </div>
+        <div class="result empty" id="res_perks_benefits"></div>
+      </div>
+    </div>
+
+    <!-- TRAVEL & EXPENSE CLAIMS -->
+    <div class="panel" id="panel-travel-expenses">
+      <div class="card">
+        <div class="card-title"><span>Submit & List Expense Claims</span><span class="eyebrow">GET/POST /expenses/claims</span></div>
+        <div class="grid-3">
+          <input id="exp_emp_id" placeholder="employee id" />
+          <input id="exp_amount" type="number" step="0.01" placeholder="amount" />
+          <input id="exp_category_id" placeholder="category id (UUID)" />
+        </div>
+        <div class="row-actions">
+          <button class="btn-primary" style="width:auto" onclick="submitExpenseClaim()">Submit Claim</button>
+          <button class="btn-ghost" onclick="listExpenseClaims()">List Claims</button>
+          <button class="btn-ghost" onclick="listExpenseCategories()">List Categories</button>
+        </div>
+        <div class="result empty" id="res_expenses"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Business Travel Requests</span><span class="eyebrow">GET/POST /travel/requests</span></div>
+        <div class="grid-3">
+          <input id="trv_emp_id" placeholder="employee id" />
+          <input id="trv_destination" placeholder="destination city/country" />
+          <input id="trv_purpose" placeholder="purpose" />
+        </div>
+        <div class="grid-2" style="margin-top:10px">
+          <input id="trv_start" type="date" />
+          <input id="trv_end" type="date" />
+        </div>
+        <div class="row-actions">
+          <button class="btn-primary" style="width:auto" onclick="submitTravelRequest()">Submit Travel Request</button>
+          <button class="btn-ghost" onclick="listTravelRequests()">List Travel Requests</button>
+        </div>
+        <div class="result empty" id="res_travel"></div>
+      </div>
+    </div>
+
+    <!-- PAYROLL & COMPLIANCE -->
+    <div class="panel" id="panel-payroll">
+      <div class="card">
+        <div class="card-title"><span>Fetch Employee Salary Structure</span><span class="eyebrow">GET /payroll/salary-structures/{employee_id}</span></div>
+        <div class="grid-2">
+          <input id="pay_struct_emp_id" placeholder="employee id" />
+          <button class="btn-ghost" onclick="getSalaryStructure()">Fetch</button>
+        </div>
+        <div class="result empty" id="res_pay_struct"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Trigger Payroll Run</span><span class="eyebrow">POST /payroll/runs</span></div>
+        <div class="grid-2">
+          <input id="pay_run_month" placeholder="month (YYYY-MM, e.g. 2026-07)" />
+          <button class="btn-primary" onclick="triggerPayrollRun()">Trigger Run</button>
+        </div>
+        <div class="result empty" id="res_pay_run_trigger"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>List / Fetch Payroll Runs, Payslips & Garnishments</span><span class="eyebrow">GET /payroll/runs, /garnishments</span></div>
+        <div class="grid-3">
+          <input id="pay_run_id" placeholder="run id (optional)" />
+          <input id="pay_slip_id" placeholder="payslip id (optional)" />
+          <input id="pay_garn_emp_id" placeholder="employee id for garnishments" />
+        </div>
+        <div class="row-actions">
+          <button class="btn-ghost" onclick="listPayrollRuns()">List All Runs</button>
+          <button class="btn-ghost" onclick="getPayrollRun()">Fetch Run by ID</button>
+          <button class="btn-ghost" onclick="getPayslip()">Fetch Payslip by ID</button>
+          <button class="btn-ghost" onclick="getGarnishments()">Fetch Garnishments</button>
+        </div>
+        <div class="result empty" id="res_pay_runs_list"></div>
+      </div>
+    </div>
+
+    <!-- COMPLIANCE PACK & REGISTERS -->
+    <div class="panel" id="panel-compliance-pack">
+      <div class="card">
+        <div class="card-title"><span>Compliance Packs</span><span class="eyebrow">GET /compliance/pack</span></div>
+        <div class="row-actions">
+          <button class="btn-primary" style="width:auto" onclick="getCompliancePack()">Get Active Compliance Pack</button>
+        </div>
+        <div class="result empty" id="res_compliance_pack"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Statutory Compliance Registers</span><span class="eyebrow">GET /compliance/registers/*</span></div>
+        <div class="grid-2">
+          <input id="comp_period" value="2026-07" placeholder="pay period (YYYY-MM)" />
+        </div>
+        <div class="row-actions">
+          <button class="btn-ghost" onclick="getWageRegister()">Wage Register</button>
+          <button class="btn-ghost" onclick="getAttendanceRegister()">Attendance Register</button>
+          <button class="btn-ghost" onclick="getEpfRegister()">EPF Register</button>
+        </div>
+        <div class="result empty" id="res_statutory_registers"></div>
+      </div>
+    </div>
+
+    <!-- COMPLIANCE CALENDAR -->
+    <div class="panel" id="panel-compliance-calendar">
+      <div class="card">
+        <div class="card-title"><span>Compliance Obligations</span><span class="eyebrow">GET /compliance/obligations</span></div>
+        <div class="row-actions">
+          <button class="btn-primary" style="width:auto" onclick="listComplianceObligations()">Load Compliance Calendar</button>
+        </div>
+        <div class="result empty" id="res_compliance_obligations"></div>
+      </div>
+    </div>
+
+    <!-- RECRUITING & PIPELINE -->
+    <div class="panel" id="panel-recruiting">
+      <div class="card">
+        <div class="card-title"><span>Job Requisitions & Postings</span><span class="eyebrow">GET /recruiting/requisitions & /postings</span></div>
+        <div class="row-actions">
+          <button class="btn-ghost" onclick="listRecruitingRequisitions()">List Requisitions</button>
+          <button class="btn-ghost" onclick="listRecruitingPostings()">List Postings</button>
+        </div>
+        <div class="result empty" id="res_recruiting_reqs"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Candidates, Interviews & Offers</span><span class="eyebrow">GET /recruiting/*</span></div>
+        <div class="row-actions">
+          <button class="btn-primary" style="width:auto" onclick="listRecruitingCandidates()">List Candidates</button>
+          <button class="btn-ghost" onclick="listRecruitingInterviews()">List Interviews</button>
+          <button class="btn-ghost" onclick="listRecruitingOffers()">List Offers</button>
+        </div>
+        <div class="result empty" id="res_recruiting_candidates"></div>
+      </div>
+    </div>
+
+    <!-- ONBOARDING & OFFBOARDING -->
+    <div class="panel" id="panel-onboarding-offboarding">
+      <div class="card">
+        <div class="card-title"><span>Onboarding Templates & Instances</span><span class="eyebrow">GET/POST /onboarding/*</span></div>
+        <div class="row-actions">
+          <button class="btn-primary" style="width:auto" onclick="listOnboardingInstances()">List Onboarding Instances</button>
+          <button class="btn-ghost" onclick="listOnboardingTemplates()">List Templates</button>
+        </div>
+        <div class="result empty" id="res_onboarding_instances"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Offboarding Instances & Exit Interviews</span><span class="eyebrow">GET/POST /offboarding/*</span></div>
+        <div class="row-actions">
+          <button class="btn-primary" style="width:auto" onclick="listOffboardingInstances()">List Offboarding Instances</button>
+          <button class="btn-ghost" onclick="listExitInterviews()">List Exit Interviews</button>
+        </div>
+        <div class="result empty" id="res_offboarding_instances"></div>
+      </div>
+    </div>
+
+    <!-- PERFORMANCE & GOALS -->
+    <div class="panel" id="panel-performance">
+      <div class="card">
+        <div class="card-title"><span>Performance Cycles, OKR Goals & Review Instances</span><span class="eyebrow">GET /performance/*</span></div>
+        <div class="row-actions">
+          <button class="btn-ghost" onclick="listPerformanceGoals()">List Goals</button>
+          <button class="btn-ghost" onclick="listPerformanceCycles()">List Cycles</button>
+          <button class="btn-ghost" onclick="listPerformanceInstances()">List Review Instances</button>
+        </div>
+        <div class="result empty" id="res_performance_goals"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Performance Improvement Plans (PIPs)</span><span class="eyebrow">GET/POST /performance/pips</span></div>
+        <div class="grid-3">
+          <input id="pip_emp_id" placeholder="employee id" />
+          <input id="pip_reason" placeholder="pip reason" />
+          <input id="pip_duration" placeholder="duration days (e.g. 30)" />
+        </div>
+        <div class="row-actions">
+          <button class="btn-primary" style="width:auto" onclick="createPip()">Create PIP</button>
+          <button class="btn-ghost" onclick="listPips()">List PIPs</button>
+        </div>
+        <div class="result empty" id="res_pips"></div>
+      </div>
+    </div>
+
+    <!-- SKILLS, CLRA, DPDP & BGV -->
+    <div class="panel" id="panel-talent-compliance">
+      <div class="card">
+        <div class="card-title"><span>Employee Skills & Qualifications</span><span class="eyebrow">GET/POST /employees/{id}/skills</span></div>
+        <div class="grid-2">
+          <input id="skill_emp_id" placeholder="employee id" />
+          <input id="skill_name" placeholder="skill name (e.g. Python)" />
+        </div>
+        <div class="row-actions">
+          <button class="btn-primary" style="width:auto" onclick="addEmployeeSkill()">Add Skill</button>
+          <button class="btn-ghost" onclick="getEmployeeSkills()">List Skills</button>
+        </div>
+        <div class="result empty" id="res_skills"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>CLRA Applicability Threshold Check</span><span class="eyebrow">GET /compliance/clra/check</span></div>
+        <div class="row-actions">
+          <button class="btn-primary" style="width:auto" onclick="checkClraThreshold()">Check CLRA Threshold</button>
+        </div>
+        <div class="result empty" id="res_clra"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>DPDP Consents & BGV Background Checks</span><span class="eyebrow">GET/POST /compliance/dpdp & /bgv</span></div>
+        <div class="row-actions">
+          <button class="btn-ghost" onclick="listDpdpConsents()">List DPDP Consents</button>
+          <button class="btn-ghost" onclick="listBgvChecks()">List BGV Checks</button>
+        </div>
+        <div class="result empty" id="res_dpdp_bgv"></div>
+      </div>
+    </div>
+
+    <!-- DOCUMENTS VAULT -->
+    <div class="panel" id="panel-documents">
+      <div class="card">
+        <div class="card-title"><span>Upload / Register Document</span><span class="eyebrow">POST /documents</span></div>
+        <div class="grid-3">
+          <input id="doc_name" placeholder="document name" />
+          <input id="doc_type_id" placeholder="document type id (UUID)" />
+          <input id="doc_file_path" placeholder="file path / storage key" />
+        </div>
+        <div class="grid-3" style="margin-top:10px">
+          <select id="doc_tier">
+            <option value="Internal">Internal</option>
+            <option value="Restricted">Restricted</option>
+            <option value="Highly Confidential">Highly Confidential</option>
+          </select>
+          <input id="doc_emp_id" placeholder="employee id (optional)" />
+          <input id="doc_expiry" type="date" placeholder="expiry date (optional)" />
+        </div>
+        <div class="row-actions">
+          <button class="btn-primary" style="width:auto" onclick="createDocument()">Create Document</button>
+        </div>
+        <div class="result empty" id="res_doc_create"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Documents Directory, Types & Expiration Alerts</span><span class="eyebrow">GET /documents & /expiries</span></div>
+        <div class="row-actions">
+          <button class="btn-ghost" onclick="listDocuments()">List All Documents</button>
+          <button class="btn-ghost" onclick="listDocumentTypes()">List Document Types</button>
+          <button class="btn-ghost" onclick="listDocumentExpiries()">List Document Expiries</button>
+        </div>
+        <div class="result empty" id="res_docs_list"></div>
+      </div>
+    </div>
+
+    <!-- RISK & COMPLIANCE -->
+    <div class="panel" id="panel-risk-compliance">
+      <div class="isolation-banner" style="background:#261815;border-color:#4a2c22;color:#d4b3a0;">
+        ⚠️ <b>Access Restricted:</b> This section contains confidential case files. Accessing these requires specific roles (HR, Ethics Officer, Health & Safety Officer, POSH Committee). Regular employee or manager logins will receive 403/404 errors.
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Occupational Health, Safety, Rehab & EAP</span><span class="eyebrow">GET /occupational-health, /safety, /rehabilitation, /eap</span></div>
+        <div class="row-actions">
+          <button class="btn-ghost" onclick="listOccupationalHealthCases()">Health Cases</button>
+          <button class="btn-ghost" onclick="listSafetyIncidents()">Safety Incidents</button>
+          <button class="btn-ghost" onclick="listRehabCases()">Rehab Cases</button>
+          <button class="btn-ghost" onclick="listEapReferrals()">EAP Referrals</button>
+        </div>
+        <div class="result empty" id="res_hs_cases"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Employee Relations, Grievances & Whistleblower</span><span class="eyebrow">GET /employee-relations/*</span></div>
+        <div class="row-actions">
+          <button class="btn-ghost" onclick="listERCases()">List ER Cases</button>
+          <button class="btn-ghost" onclick="listDisciplinaryActions()">Disciplinary Actions</button>
+          <button class="btn-ghost" onclick="listGrievances()">Grievances</button>
+          <button class="btn-ghost" onclick="listWhistleblowerReports()">Whistleblower Reports</button>
+        </div>
+        <div class="result empty" id="res_er_cases"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>POSH Panel</span><span class="eyebrow">GET /compliance/posh/complaints</span></div>
+        <div class="row-actions">
+          <button class="btn-primary" style="width:auto" onclick="listPoshComplaints()">List POSH Complaints</button>
+        </div>
+        <div class="result empty" id="res_posh_cases"></div>
+      </div>
+    </div>
+
+    <!-- SCALE & ENTERPRISE FEATURES -->
+    <div class="panel" id="panel-scale-features">
+      <div class="card">
+        <div class="card-title"><span>Bulk Workforce Transfers</span><span class="eyebrow">POST /admin/transfers/bulk</span></div>
+        <div class="grid-2">
+          <input id="trf_emp_ids" placeholder="comma-separated employee IDs" />
+          <input id="trf_target_dept_id" placeholder="target department ID (UUID)" />
+        </div>
+        <div class="row-actions">
+          <button class="btn-primary" style="width:auto" onclick="executeBulkTransfer()">Execute Bulk Transfer</button>
+        </div>
+        <div class="result empty" id="res_transfers"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Salary Advances & Loans</span><span class="eyebrow">GET/POST /payroll/advances & /loans</span></div>
+        <div class="row-actions">
+          <button class="btn-ghost" onclick="listSalaryAdvances()">List Advances</button>
+          <button class="btn-ghost" onclick="listEmployeeLoans()">List Loans</button>
+        </div>
+        <div class="result empty" id="res_advances_loans"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Internal Mobility Opportunities</span><span class="eyebrow">GET /marketplace/opportunities</span></div>
+        <div class="row-actions">
+          <button class="btn-primary" style="width:auto" onclick="listInternalOpportunities()">List Internal Opportunities</button>
+        </div>
+        <div class="result empty" id="res_marketplace"></div>
+      </div>
+    </div>
+
+    <!-- REGISTER ORGANIZATION -->
+    <div class="panel" id="panel-register-org">
+      <div class="card">
+        <div class="card-title"><span>Register New Organization</span><span class="eyebrow">POST /auth/register-organization</span></div>
+        <div class="grid-2">
+          <input id="reg_org_name" placeholder="Organization Name (e.g. Acme Health)" />
+          <input id="reg_sub_plan" value="Enterprise" placeholder="Subscription Plan (e.g. Enterprise)" />
+          <input id="reg_admin_email" placeholder="Admin Email (e.g. admin@acmehealth.com)" />
+          <input id="reg_admin_pass" type="password" placeholder="Admin Password (min 8 chars)" />
+          <input id="reg_admin_first" placeholder="Admin First Name" />
+          <input id="reg_admin_last" placeholder="Admin Last Name" />
+        </div>
+        <div class="row-actions">
+          <button class="btn-primary" style="width:auto" onclick="registerOrganization()">Register & Auto-Login</button>
+        </div>
+        <div class="result empty" id="res_reg_org"></div>
+      </div>
+    </div>
+
+    <!-- MANAGE USERS & ROLES -->
+    <div class="panel" id="panel-manage-users">
+      <div class="card">
+        <div class="card-title"><span>Provision New User</span><span class="eyebrow">POST /employees</span></div>
+        <div class="grid-3">
+          <input id="user_email" placeholder="email" />
+          <input id="user_first" placeholder="first name" />
+          <input id="user_last" placeholder="last name" />
+        </div>
+        <div class="grid-3" style="margin-top:10px">
+          <input id="user_dept" placeholder="department id (optional)" />
+          <select id="user_role">
+            <option value="Employee">Employee</option>
+            <option value="Admin">Admin</option>
+          </select>
+          <input id="user_password" type="password" placeholder="initial password" />
+        </div>
+        <div class="row-actions">
+          <button class="btn-primary" style="width:auto" onclick="provisionUser()">Provision User</button>
+        </div>
+        <div class="result empty" id="res_user_create"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Organization Users Directory</span><span class="eyebrow">GET /employees</span></div>
+        <div class="row-actions">
+          <button class="btn-ghost" onclick="listOrgUsers()">Refresh User Directory</button>
+        </div>
+        <div class="result empty" id="res_user_list"></div>
+      </div>
+    </div>
+
+    <!-- ROLES & CUSTOM FIELDS -->
+    <div class="panel" id="panel-roles-customfields">
+      <div class="card">
+        <div class="card-title"><span>Roles & Custom Fields Definitions</span><span class="eyebrow">GET /roles & /custom-fields/definitions</span></div>
+        <div class="row-actions">
+          <button class="btn-ghost" onclick="listRoles()">List System Roles</button>
+          <button class="btn-ghost" onclick="listCustomRoles()">List Custom Roles</button>
+          <button class="btn-ghost" onclick="listCustomFieldDefinitions()">List Custom Fields</button>
+        </div>
+        <div class="result empty" id="res_roles_custom"></div>
+      </div>
+    </div>
+
+    <!-- ADMIN CONFIG & APPROVAL CHAINS -->
+    <div class="panel" id="panel-admin-config">
+      <div class="card">
+        <div class="card-title"><span>Approval Chains & Integration Configs</span><span class="eyebrow">GET /admin/approval-chains/definitions & /admin/integrations/configs</span></div>
+        <div class="row-actions">
+          <button class="btn-ghost" onclick="listApprovalChains()">List Approval Chains</button>
+          <button class="btn-ghost" onclick="listIntegrations()">List Integration Configs</button>
+        </div>
+        <div class="result empty" id="res_admin_config"></div>
+      </div>
+    </div>
+
+    <!-- AEGRA AI ASSISTANT -->
+    <div class="panel" id="panel-aegra-ai">
+      <div class="card">
+        <div class="card-title"><span>🤖 Aegra LangGraph Conversational Assistant</span><span class="eyebrow">POST /ai/query</span></div>
+        <div class="field-group">
+          <label class="field-label">Ask Aegra HR Assistant</label>
+          <textarea id="ai_query_input" rows="3" placeholder="e.g. How many people are in the Engineering department?"></textarea>
+        </div>
+        <div class="row-actions">
+          <button class="btn-primary" style="width:auto" onclick="sendAiQuery()">Send Query</button>
+          <button class="btn-ghost" onclick="clearAiHistory()">Clear Conversation</button>
+        </div>
+        <div class="result empty" id="res_ai_query"></div>
+      </div>
+    </div>
+
+    <!-- ANALYTICS, DEI & SYSTEM AUDIT -->
+    <div class="panel" id="panel-analytics">
+      <div class="card">
+        <div class="card-title"><span>Analytics & Engagement Reports</span><span class="eyebrow">GET /analytics/* & /engagement/*</span></div>
+        <div class="row-actions">
+          <button class="btn-ghost" onclick="getAnalyticsDashboard()">Dashboard Summary</button>
+          <button class="btn-ghost" onclick="getAnalyticsDei()">DEI Report</button>
+          <button class="btn-ghost" onclick="getAnalyticsAttrition()">Attrition Risk Report</button>
+          <button class="btn-ghost" onclick="listSurveys()">Engagement Surveys</button>
+          <button class="btn-ghost" onclick="listKudos()">Employee Kudos</button>
+        </div>
+        <div class="result empty" id="res_analytics"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>System Audit Trail & Notifications</span><span class="eyebrow">GET /system/audit-logs & /notifications</span></div>
+        <div class="row-actions">
+          <button class="btn-ghost" onclick="listAuditLogs()">System Audit Logs</button>
+          <button class="btn-ghost" onclick="listNotifications()">My Notifications</button>
+        </div>
+        <div class="result empty" id="res_system_audit"></div>
+      </div>
+    </div>
+
+    <!-- RAW -->
+    <div class="panel" id="panel-raw">
+      <div class="card">
+        <div class="card-title"><span>Raw request</span><span class="eyebrow">any method / path</span></div>
+        <div class="grid-3">
+          <select id="raw_method">
+            <option>GET</option>
+            <option>POST</option>
+            <option>PUT</option>
+            <option>DELETE</option>
+          </select>
+          <input id="raw_path" placeholder="/employees or /leaves/{id}" style="grid-column: span 2">
+        </div>
+        <div class="field-group" style="margin-top:10px">
+          <label class="field-label">Body (JSON, optional)</label>
+          <input id="raw_body" placeholder='{"key": "value"}' style="font-family: var(--mono)">
+        </div>
+        <div class="row-actions">
+          <button class="btn-primary" style="width:auto" onclick="rawRequest()">Send request</button>
+        </div>
+        <div class="result empty" id="res_raw"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+let token = null;
+let aiConversationHistory = [];
+
+function base() {
+  return document.getElementById('baseUrl').value.replace(/\/$/, '');
+}
+
+function prefillLogin(email, password) {
+  document.getElementById('loginEmail').value = email;
+  document.getElementById('loginPassword').value = password;
+}
+
+function switchTab(name) {
+  document.querySelectorAll('.nav-item').forEach(t => t.classList.toggle('active', t.dataset.tab === name));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + name));
+  if (name === 'manage-users') {
+    listOrgUsers();
+  }
+}
+
+function renderResult(elId, status, data) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  el.classList.remove('empty');
+  const codeClass = status >= 200 && status < 300 ? 'code-2xx' : (status ? 'code-4xx' : 'code-pending');
+  const codeLabel = status ? status : '—';
+  
+  let content = data;
+  if (status === 403) {
+    content = {
+      error: "Access Restricted",
+      message: "Your current role does not have the permissions required to access this endpoint.",
+      response: data
+    };
+  }
+  
+  el.innerHTML = `<span class="code-tag ${codeClass}">${codeLabel}</span>\n\n` +
+    (typeof content === 'string' ? content : JSON.stringify(content, null, 2));
+}
+
+async function apiFetch(path, method = 'GET', body = null) {
+  const headers = { 'Content-Type': 'application/json' };
+  if (token) headers['Authorization'] = 'Bearer ' + token;
+  let status = null, data = null;
+  try {
+    const res = await fetch(base() + path, {
+      method,
+      headers,
+      body: body ? JSON.stringify(body) : undefined
+    });
+    status = res.status;
+    try { data = await res.json(); } catch (e) { data = null; }
+  } catch (err) {
+    data = { error: 'Network error — is the API running and reachable at this base URL?', detail: String(err) };
+  }
+  return { status, data };
+}
+
+async function checkHealth() {
+  const dot = document.getElementById('connDot');
+  const label = document.getElementById('connLabel');
+  try {
+    const res = await fetch(base() + '/health/readiness');
+    const data = await res.json();
+    if (res.status === 200) {
+      dot.className = 'dot ok';
+      label.textContent = `ready (db: ${data.database_connected}, redis: ${data.redis_connected})`;
+    } else {
+      dot.className = 'dot bad';
+      label.textContent = 'not ready';
+    }
+  } catch (e) {
+    dot.className = 'dot bad';
+    label.textContent = 'unreachable';
+  }
+}
+
+async function login() {
+  const email = document.getElementById('loginEmail').value;
+  const password = document.getElementById('loginPassword').value;
+  const { status, data } = await apiFetch('/auth/login', 'POST', { email, password });
+  if (status === 200 && data && data.access_token) {
+    token = data.access_token;
+    document.getElementById('tokenBox').textContent = token;
+    checkHealth();
+  } else {
+    document.getElementById('tokenBox').textContent = 'login failed — ' + JSON.stringify(data);
+  }
+}
+
+function logout() {
+  token = null;
+  document.getElementById('tokenBox').textContent = 'no active session';
+}
+
+// Employees
+async function createEmployee() {
+  const body = {
+    email: document.getElementById('emp_email').value,
+    first_name: document.getElementById('emp_first').value,
+    last_name: document.getElementById('emp_last').value
+  };
+  const { status, data } = await apiFetch('/employees', 'POST', body);
+  renderResult('res_emp_create', status, data);
+}
+async function listEmployees() {
+  const { status, data } = await apiFetch('/employees', 'GET');
+  renderResult('res_emp_list', status, data);
+}
+async function getEmployee() {
+  const id = document.getElementById('emp_get_id').value;
+  const { status, data } = await apiFetch('/employees/' + id, 'GET');
+  renderResult('res_emp_list', status, data);
+}
+
+// Departments & Designations
+async function createDepartment() {
+  const body = { name: document.getElementById('dept_name').value };
+  const { status, data } = await apiFetch('/departments', 'POST', body);
+  renderResult('res_dept_create', status, data);
+}
+async function listDepartments() {
+  const { status, data } = await apiFetch('/departments', 'GET');
+  renderResult('res_dept_list', status, data);
+}
+async function getDepartment() {
+  const id = document.getElementById('dept_get_id').value;
+  const { status, data } = await apiFetch('/departments/' + id, 'GET');
+  renderResult('res_dept_list', status, data);
+}
+async function createDesignation() {
+  const body = { title: document.getElementById('desig_title').value };
+  const { status, data } = await apiFetch('/designations', 'POST', body);
+  renderResult('res_desig', status, data);
+}
+async function listDesignations() {
+  const { status, data } = await apiFetch('/designations', 'GET');
+  renderResult('res_desig', status, data);
+}
+
+// Locations, Shifts & Holidays
+async function createLocation() {
+  const body = { name: document.getElementById('loc_name').value, country: document.getElementById('loc_country').value };
+  const { status, data } = await apiFetch('/locations', 'POST', body);
+  renderResult('res_locations', status, data);
+}
+async function listLocations() {
+  const { status, data } = await apiFetch('/locations', 'GET');
+  renderResult('res_locations', status, data);
+}
+async function createShift() {
+  const body = { name: document.getElementById('shift_name').value, start_time: document.getElementById('shift_start').value, end_time: document.getElementById('shift_end').value };
+  const { status, data } = await apiFetch('/shifts', 'POST', body);
+  renderResult('res_shifts', status, data);
+}
+async function listShifts() {
+  const { status, data } = await apiFetch('/shifts', 'GET');
+  renderResult('res_shifts', status, data);
+}
+async function createHoliday() {
+  const body = { name: document.getElementById('holiday_name').value, date: document.getElementById('holiday_date').value };
+  const { status, data } = await apiFetch('/holidays', 'POST', body);
+  renderResult('res_holidays', status, data);
+}
+async function listHolidays() {
+  const { status, data } = await apiFetch('/holidays', 'GET');
+  renderResult('res_holidays', status, data);
+}
+
+// Leaves
+async function createLeave() {
+  const body = {
+    employee_id: document.getElementById('leave_emp_id').value,
+    leave_type: document.getElementById('leave_type').value,
+    start_date: document.getElementById('leave_start').value,
+    end_date: document.getElementById('leave_end').value
+  };
+  const { status, data } = await apiFetch('/leaves', 'POST', body);
+  renderResult('res_leave_create', status, data);
+}
+async function listLeaves() {
+  const { status, data } = await apiFetch('/leaves', 'GET');
+  renderResult('res_leave_list', status, data);
+}
+async function getLeave() {
+  const id = document.getElementById('leave_get_id').value;
+  const { status, data } = await apiFetch('/leaves/' + id, 'GET');
+  renderResult('res_leave_list', status, data);
+}
+
+// Leave of Absence (LOA)
+async function createLoaCase() {
+  const body = {
+    employee_id: document.getElementById('loa_emp_id').value,
+    loa_type: document.getElementById('loa_type').value,
+    start_date: document.getElementById('loa_start').value,
+    end_date: document.getElementById('loa_end').value
+  };
+  const { status, data } = await apiFetch('/loa/cases', 'POST', body);
+  renderResult('res_loa_create', status, data);
+}
+async function listLoaCases() {
+  const { status, data } = await apiFetch('/loa/cases', 'GET');
+  renderResult('res_loa_list', status, data);
+}
+async function getLoaCase() {
+  const id = document.getElementById('loa_case_id').value;
+  const { status, data } = await apiFetch('/loa/cases/' + id, 'GET');
+  renderResult('res_loa_list', status, data);
+}
+
+// Operations, Attendance & Assets
+async function markAttendance() {
+  const body = {
+    employee_id: document.getElementById('att_emp_id').value,
+    date: document.getElementById('att_date').value,
+    clock_in: document.getElementById('att_clock_in').value
+  };
+  const { status, data } = await apiFetch('/attendance', 'POST', body);
+  renderResult('res_attendance', status, data);
+}
+async function listAttendance() {
+  const { status, data } = await apiFetch('/attendance', 'GET');
+  renderResult('res_attendance', status, data);
+}
+async function listAttendanceAnomalies() {
+  const { status, data } = await apiFetch('/attendance/anomalies', 'GET');
+  renderResult('res_attendance', status, data);
+}
+async function createAsset() {
+  const body = {
+    name: document.getElementById('asset_name').value,
+    asset_tag: document.getElementById('asset_tag').value,
+    category: document.getElementById('asset_category').value
+  };
+  const { status, data } = await apiFetch('/assets', 'POST', body);
+  renderResult('res_assets', status, data);
+}
+async function listAssets() {
+  const { status, data } = await apiFetch('/assets', 'GET');
+  renderResult('res_assets', status, data);
+}
+async function listAssetAllocations() {
+  const { status, data } = await apiFetch('/assets/allocations', 'GET');
+  renderResult('res_assets', status, data);
+}
+async function listPerks() {
+  const { status, data } = await apiFetch('/perks', 'GET');
+  renderResult('res_perks_benefits', status, data);
+}
+async function listBenefits() {
+  const { status, data } = await apiFetch('/benefits', 'GET');
+  renderResult('res_perks_benefits', status, data);
+}
+
+// Travel & Expense Claims
+async function submitExpenseClaim() {
+  const body = {
+    employee_id: document.getElementById('exp_emp_id').value,
+    amount: parseFloat(document.getElementById('exp_amount').value),
+    category_id: document.getElementById('exp_category_id').value
+  };
+  const { status, data } = await apiFetch('/expenses/claims', 'POST', body);
+  renderResult('res_expenses', status, data);
+}
+async function listExpenseClaims() {
+  const { status, data } = await apiFetch('/expenses/claims', 'GET');
+  renderResult('res_expenses', status, data);
+}
+async function listExpenseCategories() {
+  const { status, data } = await apiFetch('/expenses/categories', 'GET');
+  renderResult('res_expenses', status, data);
+}
+async function submitTravelRequest() {
+  const body = {
+    employee_id: document.getElementById('trv_emp_id').value,
+    destination: document.getElementById('trv_destination').value,
+    purpose: document.getElementById('trv_purpose').value,
+    start_date: document.getElementById('trv_start').value,
+    end_date: document.getElementById('trv_end').value
+  };
+  const { status, data } = await apiFetch('/travel/requests', 'POST', body);
+  renderResult('res_travel', status, data);
+}
+async function listTravelRequests() {
+  const { status, data } = await apiFetch('/travel/requests', 'GET');
+  renderResult('res_travel', status, data);
+}
+
+// Payroll & Compliance
+async function getSalaryStructure() {
+  const empId = document.getElementById('pay_struct_emp_id').value;
+  const { status, data } = await apiFetch('/payroll/salary-structures/' + empId, 'GET');
+  renderResult('res_pay_struct', status, data);
+}
+async function triggerPayrollRun() {
+  const month = document.getElementById('pay_run_month').value;
+  const { status, data } = await apiFetch('/payroll/runs', 'POST', { month });
+  renderResult('res_pay_run_trigger', status, data);
+}
+async function listPayrollRuns() {
+  const { status, data } = await apiFetch('/payroll/runs', 'GET');
+  renderResult('res_pay_runs_list', status, data);
+}
+async function getPayrollRun() {
+  const runId = document.getElementById('pay_run_id').value;
+  const { status, data } = await apiFetch('/payroll/runs/' + runId, 'GET');
+  renderResult('res_pay_runs_list', status, data);
+}
+async function getPayslip() {
+  const slipId = document.getElementById('pay_slip_id').value;
+  const { status, data } = await apiFetch('/payroll/payslips/' + slipId, 'GET');
+  renderResult('res_pay_runs_list', status, data);
+}
+async function getGarnishments() {
+  const empId = document.getElementById('pay_garn_emp_id').value;
+  const { status, data } = await apiFetch('/payroll/garnishments/' + empId, 'GET');
+  renderResult('res_pay_runs_list', status, data);
+}
+
+// Compliance Pack & Registers
+async function getCompliancePack() {
+  const { status, data } = await apiFetch('/compliance/pack', 'GET');
+  renderResult('res_compliance_pack', status, data);
+}
+async function getWageRegister() {
+  const period = document.getElementById('comp_period').value;
+  const { status, data } = await apiFetch('/compliance/registers/wage?pay_period=' + period, 'GET');
+  renderResult('res_statutory_registers', status, data);
+}
+async function getAttendanceRegister() {
+  const period = document.getElementById('comp_period').value;
+  const { status, data } = await apiFetch('/compliance/registers/attendance?pay_period=' + period, 'GET');
+  renderResult('res_statutory_registers', status, data);
+}
+async function getEpfRegister() {
+  const period = document.getElementById('comp_period').value;
+  const { status, data } = await apiFetch('/compliance/registers/epf?pay_period=' + period, 'GET');
+  renderResult('res_statutory_registers', status, data);
+}
+async function listComplianceObligations() {
+  const { status, data } = await apiFetch('/compliance/obligations', 'GET');
+  renderResult('res_compliance_obligations', status, data);
+}
+
+// Recruiting & Pipeline
+async function listRecruitingRequisitions() {
+  const { status, data } = await apiFetch('/recruiting/requisitions', 'GET');
+  renderResult('res_recruiting_reqs', status, data);
+}
+async function listRecruitingPostings() {
+  const { status, data } = await apiFetch('/recruiting/postings', 'GET');
+  renderResult('res_recruiting_reqs', status, data);
+}
+async function listRecruitingCandidates() {
+  const { status, data } = await apiFetch('/recruiting/candidates', 'GET');
+  renderResult('res_recruiting_candidates', status, data);
+}
+async function listRecruitingInterviews() {
+  const { status, data } = await apiFetch('/recruiting/interviews', 'GET');
+  renderResult('res_recruiting_candidates', status, data);
+}
+async function listRecruitingOffers() {
+  const { status, data } = await apiFetch('/recruiting/offers', 'GET');
+  renderResult('res_recruiting_candidates', status, data);
+}
+
+// Onboarding & Offboarding
+async function listOnboardingInstances() {
+  const { status, data } = await apiFetch('/onboarding/instances', 'GET');
+  renderResult('res_onboarding_instances', status, data);
+}
+async function listOnboardingTemplates() {
+  const { status, data } = await apiFetch('/onboarding/templates', 'GET');
+  renderResult('res_onboarding_instances', status, data);
+}
+async function listOffboardingInstances() {
+  const { status, data } = await apiFetch('/offboarding/instances', 'GET');
+  renderResult('res_offboarding_instances', status, data);
+}
+async function listExitInterviews() {
+  const { status, data } = await apiFetch('/offboarding/exit-interviews', 'GET');
+  renderResult('res_offboarding_instances', status, data);
+}
+
+// Performance & Goals
+async function listPerformanceGoals() {
+  const { status, data } = await apiFetch('/performance/goals', 'GET');
+  renderResult('res_performance_goals', status, data);
+}
+async function listPerformanceCycles() {
+  const { status, data } = await apiFetch('/performance/cycles', 'GET');
+  renderResult('res_performance_goals', status, data);
+}
+async function listPerformanceInstances() {
+  const { status, data } = await apiFetch('/performance/instances', 'GET');
+  renderResult('res_performance_goals', status, data);
+}
+async function createPip() {
+  const body = {
+    employee_id: document.getElementById('pip_emp_id').value,
+    reason: document.getElementById('pip_reason').value,
+    duration_days: parseInt(document.getElementById('pip_duration').value || "30")
+  };
+  const { status, data } = await apiFetch('/performance/pips', 'POST', body);
+  renderResult('res_pips', status, data);
+}
+async function listPips() {
+  const { status, data } = await apiFetch('/performance/pips', 'GET');
+  renderResult('res_pips', status, data);
+}
+
+// Skills, CLRA, DPDP & BGV
+async function addEmployeeSkill() {
+  const empId = document.getElementById('skill_emp_id').value;
+  const body = { skill_name: document.getElementById('skill_name').value };
+  const { status, data } = await apiFetch('/employees/' + empId + '/skills', 'POST', body);
+  renderResult('res_skills', status, data);
+}
+async function getEmployeeSkills() {
+  const empId = document.getElementById('skill_emp_id').value;
+  const { status, data } = await apiFetch('/employees/' + empId + '/skills', 'GET');
+  renderResult('res_skills', status, data);
+}
+async function checkClraThreshold() {
+  const { status, data } = await apiFetch('/compliance/clra/check', 'GET');
+  renderResult('res_clra', status, data);
+}
+async function listDpdpConsents() {
+  const { status, data } = await apiFetch('/compliance/dpdp/consents', 'GET');
+  renderResult('res_dpdp_bgv', status, data);
+}
+async function listBgvChecks() {
+  const { status, data } = await apiFetch('/compliance/bgv/checks', 'GET');
+  renderResult('res_dpdp_bgv', status, data);
+}
+
+// Documents
+async function createDocument() {
+  const body = {
+    name: document.getElementById('doc_name').value,
+    document_type_id: document.getElementById('doc_type_id').value,
+    file_path: document.getElementById('doc_file_path').value,
+    confidentiality_tier: document.getElementById('doc_tier').value,
+    employee_id: document.getElementById('doc_emp_id').value || undefined,
+    expiry_date: document.getElementById('doc_expiry').value || undefined
+  };
+  const { status, data } = await apiFetch('/documents', 'POST', body);
+  renderResult('res_doc_create', status, data);
+}
+async function listDocuments() {
+  const { status, data } = await apiFetch('/documents', 'GET');
+  renderResult('res_docs_list', status, data);
+}
+async function listDocumentTypes() {
+  const { status, data } = await apiFetch('/documents/types', 'GET');
+  renderResult('res_docs_list', status, data);
+}
+async function listDocumentExpiries() {
+  const { status, data } = await apiFetch('/documents/expiries/alerts', 'GET');
+  renderResult('res_docs_list', status, data);
+}
+
+// Risk & Compliance
+async function listOccupationalHealthCases() {
+  const { status, data } = await apiFetch('/occupational-health/cases', 'GET');
+  renderResult('res_hs_cases', status, data);
+}
+async function listSafetyIncidents() {
+  const { status, data } = await apiFetch('/safety/incidents', 'GET');
+  renderResult('res_hs_cases', status, data);
+}
+async function listRehabCases() {
+  const { status, data } = await apiFetch('/rehabilitation/cases', 'GET');
+  renderResult('res_hs_cases', status, data);
+}
+async function listEapReferrals() {
+  const { status, data } = await apiFetch('/eap/referrals', 'GET');
+  renderResult('res_hs_cases', status, data);
+}
+async function listERCases() {
+  const { status, data } = await apiFetch('/employee-relations/cases', 'GET');
+  renderResult('res_er_cases', status, data);
+}
+async function listDisciplinaryActions() {
+  const { status, data } = await apiFetch('/employee-relations/disciplinary-actions', 'GET');
+  renderResult('res_er_cases', status, data);
+}
+async function listGrievances() {
+  const { status, data } = await apiFetch('/employee-relations/grievances', 'GET');
+  renderResult('res_er_cases', status, data);
+}
+async function listWhistleblowerReports() {
+  const { status, data } = await apiFetch('/employee-relations/whistleblower-reports', 'GET');
+  renderResult('res_er_cases', status, data);
+}
+async function listPoshComplaints() {
+  const { status, data } = await apiFetch('/compliance/posh/complaints', 'GET');
+  renderResult('res_posh_cases', status, data);
+}
+
+// Scale Features
+async function executeBulkTransfer() {
+  const empIdsStr = document.getElementById('trf_emp_ids').value;
+  const emp_ids = empIdsStr ? empIdsStr.split(',').map(s => s.trim()) : [];
+  const body = {
+    employee_ids: emp_ids,
+    target_department_id: document.getElementById('trf_target_dept_id').value
+  };
+  const { status, data } = await apiFetch('/admin/transfers/bulk', 'POST', body);
+  renderResult('res_transfers', status, data);
+}
+async function listSalaryAdvances() {
+  const { status, data } = await apiFetch('/payroll/advances', 'GET');
+  renderResult('res_advances_loans', status, data);
+}
+async function listEmployeeLoans() {
+  const { status, data } = await apiFetch('/payroll/loans', 'GET');
+  renderResult('res_advances_loans', status, data);
+}
+async function listInternalOpportunities() {
+  const { status, data } = await apiFetch('/marketplace/opportunities', 'GET');
+  renderResult('res_marketplace', status, data);
+}
+
+// Roles & Custom Fields
+async function listRoles() {
+  const { status, data } = await apiFetch('/roles', 'GET');
+  renderResult('res_roles_custom', status, data);
+}
+async function listCustomRoles() {
+  const { status, data } = await apiFetch('/admin/roles', 'GET');
+  renderResult('res_roles_custom', status, data);
+}
+async function listCustomFieldDefinitions() {
+  const { status, data } = await apiFetch('/admin/custom-fields/definitions', 'GET');
+  renderResult('res_roles_custom', status, data);
+}
+
+// Admin Config & Approval Chains
+async function listApprovalChains() {
+  const { status, data } = await apiFetch('/admin/approval-chains/definitions', 'GET');
+  renderResult('res_admin_config', status, data);
+}
+async function listIntegrations() {
+  const { status, data } = await apiFetch('/admin/integrations/configs', 'GET');
+  renderResult('res_admin_config', status, data);
+}
+
+// Aegra AI Assistant
+async function sendAiQuery() {
+  const inputEl = document.getElementById('ai_query_input');
+  const query = inputEl.value;
+  if (!query) return;
+  
+  const body = {
+    query: query,
+    conversation_history: aiConversationHistory
+  };
+  const { status, data } = await apiFetch('/ai/query', 'POST', body);
+  if (status === 200 && data) {
+    aiConversationHistory.append ? null : aiConversationHistory.push({"role": "user", "content": query});
+    if (data.response_data) {
+      aiConversationHistory.push({"role": "assistant", "content": typeof data.response_data === 'string' ? data.response_data : JSON.stringify(data.response_data)});
+    }
+  }
+  renderResult('res_ai_query', status, data);
+}
+function clearAiHistory() {
+  aiConversationHistory = [];
+  document.getElementById('ai_query_input').value = '';
+  renderResult('res_ai_query', 200, { message: "AI Conversation history cleared." });
+}
+
+// Analytics, DEI & System Audit
+async function getAnalyticsDashboard() {
+  const { status, data } = await apiFetch('/analytics/dashboard', 'GET');
+  renderResult('res_analytics', status, data);
+}
+async function getAnalyticsDei() {
+  const { status, data } = await apiFetch('/analytics/dei', 'GET');
+  renderResult('res_analytics', status, data);
+}
+async function getAnalyticsAttrition() {
+  const { status, data } = await apiFetch('/analytics/attrition-risk', 'GET');
+  renderResult('res_analytics', status, data);
+}
+async function listSurveys() {
+  const { status, data } = await apiFetch('/engagement/surveys', 'GET');
+  renderResult('res_analytics', status, data);
+}
+async function listKudos() {
+  const { status, data } = await apiFetch('/engagement/kudos', 'GET');
+  renderResult('res_analytics', status, data);
+}
+async function listAuditLogs() {
+  const { status, data } = await apiFetch('/system/audit-logs', 'GET');
+  renderResult('res_system_audit', status, data);
+}
+async function listNotifications() {
+  const { status, data } = await apiFetch('/notifications', 'GET');
+  renderResult('res_system_audit', status, data);
+}
+
+// Manage Users
+async function provisionUser() {
+  const body = {
+    email: document.getElementById('user_email').value,
+    first_name: document.getElementById('user_first').value,
+    last_name: document.getElementById('user_last').value,
+    department_id: document.getElementById('user_dept').value || undefined,
+    role: document.getElementById('user_role').value,
+    password: document.getElementById('user_password').value
+  };
+  const { status, data } = await apiFetch('/employees', 'POST', body);
+  renderResult('res_user_create', status, data);
+}
+async function listOrgUsers() {
+  const { status, data } = await apiFetch('/employees', 'GET');
+  if (status === 403) {
+    renderResult('res_user_list', status, { error: "Access Denied: Admins only. The API returned a 403 Forbidden because you do not have permission to view all employees." });
+  } else {
+    renderResult('res_user_list', status, data);
+  }
+}
+
+// Register Organization
+async function registerOrganization() {
+  const body = {
+    organization_name: document.getElementById('reg_org_name').value,
+    subscription_plan: document.getElementById('reg_sub_plan').value || "Enterprise",
+    admin_email: document.getElementById('reg_admin_email').value,
+    admin_password: document.getElementById('reg_admin_pass').value,
+    admin_first_name: document.getElementById('reg_admin_first').value,
+    admin_last_name: document.getElementById('reg_admin_last').value
+  };
+  const { status, data } = await apiFetch('/auth/register-organization', 'POST', body);
+  if (status === 201 && data && data.access_token) {
+    token = data.access_token;
+    document.getElementById('tokenBox').textContent = token;
+    document.getElementById('connDot').className = 'dot ok';
+    document.getElementById('connLabel').textContent = 'logged in (' + data.admin_email + ')';
+  }
+  renderResult('res_reg_org', status, data);
+}
+
+// Raw request
+async function rawRequest() {
+  const method = document.getElementById('raw_method').value;
+  const path = document.getElementById('raw_path').value;
+  let body = null;
+  const rawBody = document.getElementById('raw_body').value;
+  if (rawBody) {
+    try { body = JSON.parse(rawBody); } catch (e) {
+      renderResult('res_raw', null, { error: 'Invalid JSON in body field' });
+      return;
+    }
+  }
+  const { status, data } = await apiFetch(path, method, body);
+  renderResult('res_raw', status, data);
+}
+
+// Try an initial health check on load
+checkHealth();
+</script>
+
+</body>
+</html>
